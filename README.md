@@ -4,15 +4,15 @@ Application with RAG and AI Agents (Agentic RAG)
 <img width="1206" height="527" alt="image" src="https://github.com/user-attachments/assets/1eeddb93-fed8-4eb0-9230-ed08ce1ed800" />
 
 > **Documentation Map:**
-> - **[Architecture Overview](./README.md)** — Core components, event-driven sync, security & MCP design
-> - **[Architectural Evolution](./Evolution.md)** — Step-by-step progression from Classic RAG to Agentic RAG + MCP
-> - **[End-to-End Data Flow](./DataFlow.md)** — Detailed sequence flow for natural language discovery & streaming
+> - **[Architecture Overview](https://github.com/skowragn/Agentic_RAG_System/blob/main/README.md)** — Core components, event-driven sync, security & MCP design
+> - **[Architectural Evolution](https://github.com/skowragn/Agentic_RAG_System/blob/main/Architecture_evolution.md)** — Step-by-step progression from Classic RAG to Agentic RAG + MCP
+> - **[End-to-End Data Flow](https://github.com/skowragn/Agentic_RAG_System/blob/main/DataFlow.md)** — Detailed sequence flow for natural language discovery & streaming
 
-
+---
 # 1. Solution Architecture Overview
 This is a **cloud-native document discovery and management system built entirely on Microsoft Azure**. The primary purpose of the system is to aggregate, search, and manage documents stored across enterprise content management systems (such as ECM or CRM platforms). Additionally, the platform enables secure external sharing of specific documentation, such as technical schemas and diagrams, with third-party users and external user groups.
 
-
+---
 # 2. Core Architecture Components
 
 ## Infrastructure & Storage Layer
@@ -30,13 +30,15 @@ This is a **cloud-native document discovery and management system built entirely
 
 - **AI Agents Integration:** The architecture includes an advanced AI layer powered by Azure AI Foundry. This layer leverages autonomous AI Agents and Large Language Models (LLMs) to interact with the indexed data, enabling semantic content discovery and answering natural language queries for the end users.
 
+---
+
 # 3. Event-Driven Synchronization & Real-Time UI
 To keep the system highly responsive and decoupled from corporate legacy systems, the architecture utilizes an **event-driven design for real-time document synchronization:**
 - **Event Ingestion (Azure Service Bus):** When an internal user creates, modifies, or deletes a document directly inside **ECM** or the **CRM**, these platforms publish a lightweight event to **Azure Service Bus**.
 - **Payload Metadata:** The event payload contains essential document metadata (such as *Author*, *Title*, *Version*, and *Unique Identifier*), which is sufficient for basic querying and indexing.
 - **Real-Time UI Updates (SignalR & WebSockets):** An Azure Function processes these Service Bus messages and immediately pushes a broadcast notification to the frontend via Azure SignalR Service. Using native WebSockets, the Blazor UI dynamically reflects the new or updated document on the user's screen in real time, without requiring a manual page refresh.
 
-
+---
 
 # 4. Resilience & Security Defense Mechanisms (Service Bus & SignalR)
 
@@ -59,6 +61,7 @@ To guarantee enterprise-grade security and fault tolerance within the event-driv
 - **Message De-duplication:** Legacy systems can occasionally retry sending the same webhook event. Azure Service Bus is configured with a de-duplication window using the document's unique EventID or DocumentID + Version.
 - **Idempotent Consumers:** The processing Azure Functions check the version number in the **Azure SQL Database** before executing. If an older or duplicate event arrives out of order, the system safely ignores it, preventing race conditions and UI flickering.
 
+---
 
 # 5. Model Context Protocol (MCP) Integration
 
@@ -99,6 +102,7 @@ graph TD
 - **Location:** Positioned on the boundary of Region 1, interfacing directly with the **External Systems (ECM / CRM)**.
 - **Role:** Functions as a secure abstraction layer. Instead of exposing full API keys or a direct connection string to the ECM/CRM, this server exposes strictly defined tools (e.g., get_latest_document_status(id)) to the LLM, isolating the core AI engine from legacy system complexities.
 
+---
 
 # Architectural Justification & Security Benefits
 
@@ -109,6 +113,7 @@ graph TD
 ## Seamless Scalability:
   Integrating a new corporate data source (e.g., an issue-tracking system) requires zero code modifications to the App Service or Azure AI Foundry  orchestration. A new, independent MCP Server is simply deployed, and the MCP Client dynamically discovers its capabilities.
  
+---
   
 # Architectural Decision: Traditional API vs. MCP
 
@@ -121,6 +126,7 @@ The core rule governing this architecture is simple: Traditional APIs are utiliz
 | **Integration Cost** | Requires unique, custom **integration glue-code** for every newly connected system.	| True **Plug & Play** architecture; servers advertise their capabilities using a universal schema.|
 | **Primary Use Case** | Deterministic business logic, user interfaces, mass data syncs (**ETL Pipelines**).	 | **RAG systems, autonomous AI agents**, and multi-step cognitive reasoning tasks.|
 
+---
 
 # Where Traditional API is Maintained:
 Maintained where the business process is strictly linear, highly repeatable, and requires zero cognitive reasoning:
@@ -133,6 +139,7 @@ Introduced exclusively where the user interacts via natural language, and fetchi
   - **Without MCP:** The developer would have to write complex, brittle code to parse keywords, hit multiple endpoints sequentially, stitch the responses, and prompt the LLM.
   - **With MCP:** The LLM receives the question, evaluates its available tools via the MCP Client, and autonomously decides to call search_knowledge_base() first, followed by verify_document_status_in_crm() to validate data recency.
 
+---
 
 # Advanced vs. Agentic Search Routing
 
