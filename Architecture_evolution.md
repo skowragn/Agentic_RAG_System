@@ -53,7 +53,7 @@ This document illustrates the iterative evolution of the **Cloud-Native Document
 ---
 
 ### Phase 3: Agentic RAG + MCP Servers — Standardized & Decoupled Ecosystem (Target State)
-<img width="2199" height="1227" alt="image" src="https://github.com/user-attachments/assets/7587afa8-19f6-4547-8cbf-668d2beb3982" />
+<img width="1085" height="562" alt="image" src="https://github.com/user-attachments/assets/9a3c51a3-3607-4e7a-b458-d5a5dd1d0798" />
 
 
 * **What Changes:**
