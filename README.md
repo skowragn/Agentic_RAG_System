@@ -1,7 +1,8 @@
 # Cloud-native System to mange documents with AI content search
 Application with RAG and AI Agents (Agentic RAG)
 
-<img width="1206" height="527" alt="image" src="https://github.com/user-attachments/assets/1eeddb93-fed8-4eb0-9230-ed08ce1ed800" />
+<img width="2328" height="1075" alt="image" src="https://github.com/user-attachments/assets/77085e47-866a-4b44-925f-9aa57276e575" />
+
 
 > **Documentation Map:**
 > - **[Architecture Overview](https://github.com/skowragn/Agentic_RAG_System/blob/main/README.md)** — Core components, event-driven sync, security & MCP design
