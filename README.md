@@ -1,4 +1,4 @@
-# Cloud-native System to mange documents with AI content search
+# Cloud-native System to manage documents with AI content search
 Application with RAG and AI Agents (Agentic RAG)
 
 <img width="2328" height="1075" alt="image" src="https://github.com/user-attachments/assets/77085e47-866a-4b44-925f-9aa57276e575" />
