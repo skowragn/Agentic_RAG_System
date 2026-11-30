@@ -69,5 +69,3 @@ This document illustrates the iterative evolution of the **Cloud-Native Document
 1. **Zero-Trust Security Progression:** Evolved from perimeter RBAC (Phase 0) to index-level Security Trimming (Phase 1), culminating in isolated **MCP subnets** where the LLM never holds direct database or legacy credentials (Phase 3).
 2. **Deterministic vs. Cognitive Split:** Preserved high-speed, low-cost REST/SQL paths for metadata filtering and direct **Azure Blob Storage** file downloads, while reserving multi-step LLM reasoning exclusively for complex content discovery.
 3. **Plug & Play Extensibility:** Adding future enterprise data sources (e.g., ERP or ticketing systems) only requires deploying a new **MCP Server**, without modifying the core Blazor UI, Web API, or Foundry orchestration logic.
-Używaj kodu z rozwagą.
-
