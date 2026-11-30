@@ -3,6 +3,11 @@ Application with RAG and AI Agents (Agentic RAG)
 
 <img width="1206" height="527" alt="image" src="https://github.com/user-attachments/assets/1eeddb93-fed8-4eb0-9230-ed08ce1ed800" />
 
+> **Documentation Map:**
+> - **[Architecture Overview](./README.md)** — Core components, event-driven sync, security & MCP design
+> - **[Architectural Evolution](./Evolution.md)** — Step-by-step progression from Classic RAG to Agentic RAG + MCP
+> - **[End-to-End Data Flow](./DataFlow.md)** — Detailed sequence flow for natural language discovery & streaming
+
 
 # 1. Solution Architecture Overview
 This is a **cloud-native document discovery and management system built entirely on Microsoft Azure**. The primary purpose of the system is to aggregate, search, and manage documents stored across enterprise content management systems (such as ECM or CRM platforms). Additionally, the platform enables secure external sharing of specific documentation, such as technical schemas and diagrams, with third-party users and external user groups.
