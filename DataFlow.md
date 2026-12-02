@@ -65,3 +65,89 @@ Acting as the **MCP Host**, **Azure AI Foundry** evaluates intent, performs **Qu
 
 6. **Real-Time Streaming Delivery (Operations):** 
    The generated natural language response, along with its precise inline citations (e.g., `[Source: Schema_Krakow_2026.pdf]`), is streamed back incrementally to minimize perceived latency. The backend immediately pushes this data stream to the **Blazor UI** in real time via **Azure SignalR Service** over WebSockets, rendering the text smoothly on the user's screen as it is being synthesized.
+
+--------------
+
+# Event-Driven Ingestion, Chunking & Vector Indexing Pipeline
+
+This section details the end-to-end data ingestion and AI enrichment pipeline responsible for synchronizing documents and Access Control Lists (ACLs) from legacy ECM/CRM platforms into **Azure Blob Storage** and indexing them into **Azure AI Search** for hybrid retrieval.
+
+---
+
+## End-to-End Ingestion & Indexing Sequence
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant ECM as Legacy ECM / CRM
+    participant SB as Azure Service Bus
+    participant DF as Durable Functions<br>(Orchestrator)
+    participant Blob as Azure Blob Storage<br>(Raw + Metadata)
+    participant SQL as Azure SQL<br>(State & Audit)
+    participant DocIntel as Azure AI Document<br>Intelligence
+    participant Foundry as Azure AI Foundry<br>(Embedding Model)
+    participant Search as Azure AI Search<br>(Hybrid Index)
+
+    Note over ECM, SQL: Stage 1: Deterministic File & ACL Ingestion
+    ECM->>SB: Publish Event (DocID, Version, Action)
+    SB->>DF: Trigger Orchestrator (Peek-Lock + Idempotency)
+    DF->>ECM: Fetch Binary Stream + Entra ID ACLs (Private VNet)
+    DF->>Blob: Upload File + Set Index Tags (DocID, Version, AllowedGroups)
+    DF->>SQL: Upsert Document State ("Ingested" + SHA-256)
+
+    Note over DF, Search: Stage 2: Document Cracking, Chunking & Vector Indexing
+    DF->>DocIntel: Extract Layout, Tables & Headings (Markdown)
+    DocIntel-->>DF: Structured Markdown + Page Numbers
+    DF->>DF: Semantic Chunking (512–1024 tokens, 15% overlap)<br>+ Attach ParentDocID & AllowedGroups
+    DF->>Foundry: Generate Embeddings (text-embedding-3-large)
+    Foundry-->>DF: Dense Vector Embeddings [1536/3072 dims]
+    DF->>Search: Purge Stale Chunks (by ParentDocID) & Upsert New Chunks<br>(BM25 Text + HNSW Vector + Security Filter)
+    DF->>SQL: Update State ("Indexed") & Broadcast via SignalR
+```
+
+---
+
+## Stage 1: Deterministic File & ACL Synchronization (ECM to Blob Storage)
+
+To prevent data drift and ensure strict multi-tenant security, documents are never ingested without their corresponding **Microsoft Entra ID** security group mappings.
+
+1. **Event Capture (`Azure Service Bus`):**
+   * When a document is created, updated, or deleted in the legacy ECM/CRM, a lightweight event (`DocumentID`, `Version`, `EventType`) is published to **Azure Service Bus**.
+   * Duplicate events are filtered using Service Bus message de-duplication (`DocumentID + Version`).
+2. **Stateful Orchestration (`Azure Durable Functions`):**
+   * A Service Bus-triggered function (using the **Peek-Lock** pattern) starts a **Durable Orchestrator** to coordinate reliable execution across isolated Activity Functions.
+3. **Binary & ACL Extraction (Private VNet):**
+   * The extraction activity connects to the legacy ECM via a private network boundary (VNet / Private Endpoint), streaming the raw binary file (PDF, DOCX, technical schemas) alongside its current Access Control List (`allowed_groups`).
+4. **Immutable Storage & Metadata Tagging (`Azure Blob Storage`):**
+   * The raw document is persisted in Azure Blob Storage using a deterministic hierarchy: `{tenantId}/{sourceSystem}/{documentId}/v{version}/{filename}`.
+   * **Blob Index Tags** and metadata (`doc_id`, `version`, `allowed_groups`, `sha256_hash`) are attached to support hash-based change detection and **Parent Document Retrieval**.
+5. **State Tracking (`Azure SQL Database`):**
+   * Document metadata, SHA-256 checksums, and ingestion status (`Ingested`) are recorded in Azure SQL for full auditability.
+
+---
+
+## Stage 2: Layout-Aware Chunking, Embedding & Hybrid Indexing
+
+Once persisted in Blob Storage, the orchestrator triggers the AI enrichment workflow to prepare the document for semantic and keyword discovery.
+
+1. **Layout-Aware Document Cracking (`Azure AI Document Intelligence`):**
+   * Standard plain-text parsers break complex tables, multi-column layouts, and technical diagrams.
+   * Documents are parsed using **Azure AI Document Intelligence (`prebuilt-layout`)**, converting content into clean **Markdown** while preserving table structures, section headers, and exact page numbers.
+2. **Structure-Aware Semantic Chunking:**
+   * Instead of fixed-size character splitting (which cuts sentences and tables in half), the Markdown output is split recursively along logical section boundaries into chunks of **512–1024 tokens** with a **15% sliding overlap** to preserve cross-paragraph context.
+   * Each chunk inherits critical parent metadata (`parent_document_id`, `blob_uri`, `page_number`, `section_title`, and `allowed_groups`).
+3. **Vector Embedding Generation (`Azure AI Foundry`):**
+   * Chunks are batched and sent to an embedding model deployed in **Azure AI Foundry** (e.g., `text-embedding-3-large`), generating dense vector representations that capture domain semantics.
+4. **Atomic Index Upsert & Stale Chunk Purge (`Azure AI Search`):**
+   * **Zero Stale Data:** Before indexing a new document version, all existing chunks matching `parent_document_id` are deleted from the index to eliminate conflicting answers from outdated revisions.
+   * **Hybrid Index Schema:** New chunks are upserted into **Azure AI Search** with both lexical (**BM25**) and vector (**HNSW**) fields, alongside a filterable `allowed_groups` collection (`Collection(Edm.String)`) to enforce **Identity-Based Security Trimming** at query time.
+5. **Real-Time Notification (`Azure SignalR`):**
+   * Azure SQL updates the document status to `Indexed`, and an event is pushed via **Azure SignalR** (scoped to the document's ACL groups) so the Blazor UI reflects the searchable document immediately.
+
+---
+
+## Key Architectural Guarantees
+
+* **Zero Security Drift:** ACLs are synchronized atomically with document versions, ensuring permissions in Azure AI Search always mirror the source ECM.
+* **No Outdated Revisions:** Purging previous chunks by `parent_document_id` prior to upserting guarantees the LLM never retrieves superseded specifications.
+* **High Precision on Technical Docs:** Combining Markdown layout extraction with **Parent Document Retrieval** allows the AI Agent to locate relevant sections via chunk similarity and fetch full source context from Blob Storage when deeper reasoning is required.
