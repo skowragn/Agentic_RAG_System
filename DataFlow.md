@@ -74,6 +74,9 @@ This section details the end-to-end data ingestion and AI enrichment pipeline re
 
 ---
 
+<img width="1075" height="553" alt="image" src="https://github.com/user-attachments/assets/79c82d25-17a7-4c91-8eca-839a522412a4" />
+
+
 ## End-to-End Ingestion & Indexing Sequence
 
 ```mermaid
