@@ -5,7 +5,7 @@ This document illustrates the iterative evolution of the **Cloud-Native Document
 ---
 ## 1. Evolution Overview Matrix
 
-| Dimension | Phase 0: Scheduled Polling & Lexical Discovery (Baseline) | Phase 1a: Event-Driven & Classic RAG | Phase 2b: Agentic RAG (Semantic Kernel Orchestration) | Phase 2: Agentic RAG + MCP (Target State) |
+| Dimension | Phase 0: Scheduled Polling & Lexical Discovery (Baseline) | Phase 1a: Event-Driven & Classic RAG | Phase 1b: Agentic RAG (Semantic Kernel Orchestration) | Phase 2: Agentic RAG + MCP (Target State) |
 | :--- | :--- | :--- | :--- | :--- |
 | **Core AI Component** | None (Deterministic UI, SQL metadata & Lexical Search) | **RAG App** (Azure Function) + Linear LLM Chain + Document Intelligence | **AI Agent App** with **Semantic Kernel** | **Agent Orchestrator** + **MCP Client** (Azure AI Foundry) |
 | **Search & Retrieval Mechanism** | Metadata queries in **Azure SQL** + **Lexical (BM25) Search** + Full file download/preview from **Azure Blob Storage** | **Hybrid Search** (BM25 + Semantic Vector Search) + Blob file download via Web API | Multi-step iterative search & query decomposition + Blob file retrieval | Two-phase retrieval: Hybrid Index + Agent-driven **Parent Document Retrieval** from **Azure Blob Storage** |
