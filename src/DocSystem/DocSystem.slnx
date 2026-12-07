@@ -1,0 +1,11 @@
+<Solution>
+  <Project Path="DocSystem.ApiService/DocSystem.ApiService.csproj" />
+  <Project Path="DocSystem.AppHost/DocSystem.AppHost.csproj" />
+  <Project Path="DocSystem.Contracts/DocSystem.Contracts.csproj" />
+  <Project Path="DocSystem.Ingestion.Functions/DocSystem.Ingestion.Functions.csproj" />
+  <Project Path="DocSystem.McpServer.KnowledgeBase/DocSystem.McpServer.KnowledgeBase.csproj" />
+  <Project Path="DocSystem.McpServer.LegacyHub/DocSystem.McpServer.LegacyHub.csproj" />
+  <Project Path="DocSystem.ServiceDefaults/DocSystem.ServiceDefaults.csproj" />
+  <Project Path="DocSystem.Tests/DocSystem.Tests.csproj" />
+  <Project Path="DocSystem.Web/DocSystem.Web.csproj" />
+</Solution>

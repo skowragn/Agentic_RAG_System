@@ -1,0 +1,59 @@
+﻿@page "/ai-assistant"
+@rendermode InteractiveServer
+@inject IHttpClientFactory HttpClientFactory
+
+<PageTitle>Agentic RAG + MCP Assistant</PageTitle>
+
+<div class="container mt-4">
+    <h3>Enterprise Document Discovery (Agentic RAG + MCP)</h3>
+    <p class="text-muted">Ask a question about technical schemas or verify live CRM document status.</p>
+
+    <div class="input-group mb-3">
+        <input @bind="userPrompt" class="form-control" placeholder="Enter your technical question..." />
+        <button class="btn btn-primary" @onclick="SendQueryAsync" disabled="@isLoading">
+            @(isLoading ? "Agent Reasoning..." : "Ask AI Agent")
+        </button>
+    </div>
+
+    @if (!string.IsNullOrEmpty(aiResponse))
+    {
+        <div class="card mt-3 border-success">
+            <div class="card-header bg-success text-white">Grounded AI Response (via MCP Tools)</div>
+            <div class="card-body">
+                <pre style="white-space: pre-wrap; font-family: inherit;">@aiResponse</pre>
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    private string userPrompt = "What are the technical requirements for Kraków station and what is its live CRM status?";
+    private string? aiResponse;
+    private bool isLoading;
+
+    private async Task SendQueryAsync()
+    {
+        if (string.IsNullOrWhiteSpace(userPrompt)) return;
+
+        isLoading = true;
+        aiResponse = null;
+
+        try
+        {
+            var client = HttpClientFactory.CreateClient("apiservice");
+            var response = await client.PostAsJsonAsync("/api/ask", new { Prompt = userPrompt });
+            var result = await response.Content.ReadFromJsonAsync<DemoResponse>();
+            aiResponse = result?.Answer;
+        }
+        catch (Exception ex)
+        {
+            aiResponse = $"Error: {ex.Message}";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private sealed record DemoResponse(string Answer);
+}
