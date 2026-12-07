@@ -25,9 +25,11 @@ This document illustrates the iterative evolution of the **Cloud-Native Document
 * **Why Evolve:** Scheduled polling creates unnecessary load on the legacy ECM/CRM and introduces synchronization delays. Furthermore, external partners cannot ask natural language questions about complex engineering schemas, tables, or PDFs without manually downloading and reading every matching file.
 
 <img width="1074" height="521" alt="image" src="https://github.com/user-attachments/assets/954d9f21-8ec9-423a-81f4-241db056c828" />
+
 _Fig 1. Phase 0 - Baseline Physical Architecture_
 
 <img width="905" height="564" alt="image" src="https://github.com/user-attachments/assets/b33b4c83-2644-4a83-806e-6817b597bae2" />
+
 _Fig 2. Phase 0 - Baseline Logical Architecture_
 
 ---
@@ -35,6 +37,7 @@ _Fig 2. Phase 0 - Baseline Logical Architecture_
 ### Phase 1: Classic RAG — Linear Semantic Content Search
 
 <img width="1212" height="557" alt="image" src="https://github.com/user-attachments/assets/c895538e-3a11-468d-939d-4f69e3a9233d" />
+
 _Fig 3. Phase 1 - Event Driven Architecture, Semantic Search and Agents (TO-BE)_
 
 ### Phase 1: Event-Driven Modernization — Real-Time Ingestion & UI Sync
@@ -42,7 +45,8 @@ _Fig 3. Phase 1 - Event Driven Architecture, Semantic Search and Agents (TO-BE)_
 * **Why Evolve:** Eliminates polling overhead and delivers near real-time document availability, laying a reliable event-driven foundation for asynchronous AI enrichment and indexing.
 
 <img width="1196" height="531" alt="image" src="https://github.com/user-attachments/assets/72fcfd37-e39a-4078-b0d3-a0d5fc360a22" />
-_Fig 4. Phase 1a - Real-Time Ingestion & UI Sync & RAG/Semantic Search/LLMs _
+
+_Fig 4. Phase 1a - Real-Time Ingestion & UI Sync & RAG/Semantic Search/LLMs_
 
 * **What Changes:**
   * **Ingestion Upgrade:** Azure AI Search indexers parse document contents from **Azure Blob Storage**, generate vector embeddings, and enable **Semantic Search** alongside existing SQL metadata queries.
@@ -56,6 +60,7 @@ _Fig 4. Phase 1a - Real-Time Ingestion & UI Sync & RAG/Semantic Search/LLMs _
 ### Phase 1b: Agentic RAG — Cognitive Reasoning with Semantic Kernel
 
 <img width="1185" height="553" alt="image" src="https://github.com/user-attachments/assets/63e61f8c-f91b-4228-a9f8-542e0a837634" />
+
 _Fig 5. Phase 1b - Agentic RAG with Agents Orchestator with Semantic Kernel_
 
 * **What Changes:**
@@ -69,12 +74,15 @@ _Fig 5. Phase 1b - Agentic RAG with Agents Orchestator with Semantic Kernel_
 ### Phase 2: Agentic RAG & MCP Servers — Standardized & Decoupled Ecosystem (Target Architecture TO-BE)
 
 <img width="1085" height="569" alt="image" src="https://github.com/user-attachments/assets/9cb02ed6-fbbf-4161-b751-060d50b24d51" />
+ 
   _Fig 6. Phase 2 - Target Physical Archietcture - Agentic RAG & MCP Servers_
 
-  <img width="1037" height="512" alt="image" src="https://github.com/user-attachments/assets/76dd316c-ccc6-4d75-a282-38f4c7a2d69a" />
+ <img width="1037" height="512" alt="image" src="https://github.com/user-attachments/assets/76dd316c-ccc6-4d75-a282-38f4c7a2d69a" />
+  
   _Fig 7. Phase 2 - Target Physical Archietcture - Agentic RAG & MCP Servers_
 
 <img width="1008" height="545" alt="image" src="https://github.com/user-attachments/assets/3f62399b-0579-400c-9c97-c6d98ca36b3e" />
+
  _Fig 8. Phase 2 - Target Logical Archietcture - Agentic RAG & MCP Servers (Event-Driven, Hybrid RAG and Zero-Trust MCP_
  
  
