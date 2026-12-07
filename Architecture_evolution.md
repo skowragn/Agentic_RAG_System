@@ -5,7 +5,7 @@ This document illustrates the iterative evolution of the **Cloud-Native Document
 ---
 ## 1. Evolution Overview Matrix
 
-| Dimension | Phase 0: Scheduled Polling & Lexical Discovery (Baseline) | Phase 1: Event-Driven & Classic RAG | Phase 2: Agentic RAG (Semantic Kernel Orchestration) | Phase 3: Agentic RAG + MCP (Target State) |
+| Dimension | Phase 0: Scheduled Polling & Lexical Discovery (Baseline) | Phase 1a: Event-Driven & Classic RAG | Phase 2b: Agentic RAG (Semantic Kernel Orchestration) | Phase 2: Agentic RAG + MCP (Target State) |
 | :--- | :--- | :--- | :--- | :--- |
 | **Core AI Component** | None (Deterministic UI, SQL metadata & Lexical Search) | **RAG App** (Azure Function) + Linear LLM Chain + Document Intelligence | **AI Agent App** with **Semantic Kernel** | **Agent Orchestrator** + **MCP Client** (Azure AI Foundry) |
 | **Search & Retrieval Mechanism** | Metadata queries in **Azure SQL** + **Lexical (BM25) Search** + Full file download/preview from **Azure Blob Storage** | **Hybrid Search** (BM25 + Semantic Vector Search) + Blob file download via Web API | Multi-step iterative search & query decomposition + Blob file retrieval | Two-phase retrieval: Hybrid Index + Agent-driven **Parent Document Retrieval** from **Azure Blob Storage** |
@@ -34,13 +34,13 @@ _Fig 2. Phase 0 - Baseline Logical Architecture_
 
 ---
 
-### Phase 1: Classic RAG — Linear Semantic Content Search
+### Phase 1: Classic RAG — Linear Semantic Content Search (Event-Driven Modernization — Real-Time Ingestion & UI Sync)
 
 <img width="1212" height="557" alt="image" src="https://github.com/user-attachments/assets/c895538e-3a11-468d-939d-4f69e3a9233d" />
 
 _Fig 3. Phase 1 - Event Driven Architecture, Semantic Search and Agents (TO-BE)_
 
-### Phase 1: Event-Driven Modernization — Real-Time Ingestion & UI Sync
+
 * **Architecture:** Replaces frequent timer polling with an **Event-Driven Claim-Check pattern** powered by **Azure Service Bus** (with Peek-Lock and Dead-Letter Queue resilience) and **Azure SignalR Service**. When a document is created or updated in ECM/CRM, a lightweight metadata event (`DocumentID`, `Version`) triggers **Azure Durable Functions** to fetch the binary file and Entra ID ACLs, store them in **Azure Blob Storage**, update **Azure SQL**, and push real-time notifications to the Blazor UI via **SignalR** (retaining a lightweight nightly reconciliation job as a fallback).
 * **Why Evolve:** Eliminates polling overhead and delivers near real-time document availability, laying a reliable event-driven foundation for asynchronous AI enrichment and indexing.
 
