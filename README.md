@@ -2,9 +2,10 @@
 Application with RAG and AI Agents (Agentic RAG)
 
 <img width="2328" height="1075" alt="image" src="https://github.com/user-attachments/assets/77085e47-866a-4b44-925f-9aa57276e575" />
+_Fig 1. Target Physical Architecture_
 
 <img width="1010" height="539" alt="image" src="https://github.com/user-attachments/assets/53c2f297-ca55-47a6-ab7c-6cd75e735c45" />
-
+_Fig 1. Target Logical Architecture_
 
 > **Documentation Map:**
 > - **[Architecture Overview](https://github.com/skowragn/Agentic_RAG_System/blob/main/README.md)** — Core components, event-driven sync, security & MCP design
