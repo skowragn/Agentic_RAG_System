@@ -45,7 +45,8 @@ sequenceDiagram
     Client-->>UI: Stream generated answer + Inline Citations
     UI-->>User: Display real-time streaming response (SignalR/WebSockets)
 ```
-
+ _Fig 1. Agentic RAG and Query Ingestion - Data Flow - User Path_
+ 
 ### Detailed Data Flow Steps:
 
 1. **Query Ingestion & Contextual Enrichment:**
@@ -75,7 +76,8 @@ This section details the end-to-end data ingestion and AI enrichment pipeline re
 ---
 
 <img width="1006" height="543" alt="image" src="https://github.com/user-attachments/assets/69e328f8-b0fa-4b73-ada7-1e3703952702" />
-
+ 
+ _Fig 2. Target Logical Archietcture - Agentic RAG & MCP Servers (Event-Driven, Hybrid RAG and Zero-Trust MCP_
 
 
 ## End-to-End Ingestion & Indexing Sequence
@@ -108,6 +110,8 @@ sequenceDiagram
     DF->>Search: Purge Stale Chunks (by ParentDocID) & Upsert New Chunks<br>(BM25 Text + HNSW Vector + Security Filter)
     DF->>SQL: Update State ("Indexed") & Broadcast via SignalR
 ```
+
+ _Fig 3. Event-Driven Ingestion, Chunking & Vector Indexing Pipeline Data Flow_
 
 ---
 
