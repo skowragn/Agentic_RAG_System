@@ -116,6 +116,9 @@ sequenceDiagram
 
 ---
 
+<img width="1224" height="462" alt="image" src="https://github.com/user-attachments/assets/4cc33c38-aced-400e-99ee-a4b364e9e821" />
+
+
 ## Stage 1: Deterministic File & ACL Synchronization (ECM to Blob Storage)
 
 To prevent data drift and ensure strict multi-tenant security, documents are never ingested without their corresponding **Microsoft Entra ID** security group mappings.
