@@ -28,7 +28,8 @@ This document illustrates the iterative evolution of the **Cloud-Native Document
 
 _Fig 1. Phase 0 - Baseline Physical Architecture_
 
-<img width="905" height="564" alt="image" src="https://github.com/user-attachments/assets/b33b4c83-2644-4a83-806e-6817b597bae2" />
+<img width="1937" height="1152" alt="image" src="https://github.com/user-attachments/assets/02a191f0-0175-46a5-a03d-8a2695bf44ed" />
+
 
 _Fig 2. Phase 0 - Baseline Logical Architecture_
 
@@ -81,7 +82,8 @@ _Fig 5. Phase 1b - Agentic RAG with Agents Orchestator with Semantic Kernel_
   
   _Fig 7. Phase 2 - Target Physical Archietcture - Agentic RAG & MCP Servers_
 
-<img width="1008" height="545" alt="image" src="https://github.com/user-attachments/assets/3f62399b-0579-400c-9c97-c6d98ca36b3e" />
+<img width="2397" height="1237" alt="image" src="https://github.com/user-attachments/assets/4b7f7b41-5a97-47eb-90b6-25d64e1f62b6" />
+
 
  _Fig 8. Phase 2 - Target Logical Archietcture - Agentic RAG & MCP Servers (Event-Driven, Hybrid RAG and Zero-Trust MCP_
  
