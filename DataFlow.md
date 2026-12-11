@@ -75,7 +75,8 @@ This section details the end-to-end data ingestion and AI enrichment pipeline re
 
 ---
 
-<img width="1006" height="543" alt="image" src="https://github.com/user-attachments/assets/69e328f8-b0fa-4b73-ada7-1e3703952702" />
+<img width="2397" height="1237" alt="image" src="https://github.com/user-attachments/assets/c414b7b6-782a-465f-8d35-5340225f66e0" />
+
  
  _Fig 2. Target Logical Archietcture - Agentic RAG & MCP Servers (Event-Driven, Hybrid RAG and Zero-Trust MCP_
 
@@ -114,6 +115,7 @@ sequenceDiagram
  _Fig 3. Event-Driven Ingestion, Chunking & Vector Indexing Pipeline Data Flow_
 
 ---
+
 
 ## Stage 1: Deterministic File & ACL Synchronization (ECM to Blob Storage)
 

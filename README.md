@@ -5,7 +5,8 @@ Application with RAG and AI Agents (Agentic RAG)
 
 _Fig 1. Target Physical Architecture_
 
-<img width="1010" height="539" alt="image" src="https://github.com/user-attachments/assets/53c2f297-ca55-47a6-ab7c-6cd75e735c45" />
+<img width="2397" height="1237" alt="image" src="https://github.com/user-attachments/assets/4d7a4151-f65a-4b5a-a7be-8776900460cb" />
+
 
 _Fig 2. Target Logical Architecture_
 
