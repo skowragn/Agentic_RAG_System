@@ -17,4 +17,8 @@
 		<PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.4.0" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <ProjectReference Include="..\..\..\Aspire\Shared\DocSystem.ServiceDefaults\DocSystem.ServiceDefaults.csproj" />
+	</ItemGroup>
+
 </Project>

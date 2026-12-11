@@ -1,38 +1,38 @@
 <Solution>
   <Folder Name="/API/">
-    <Project Path="DocSystem.ApiService/DocSystem.ApiService.csproj" />
-    <Project Path="DocSystem.Ingestion.Functions/DocSystem.Ingestion.Functions.csproj" />
+    <Project Path="API/DocSystem.ApiService/DocSystem.ApiService.csproj" />
+    <Project Path="API/DocSystem.Ingestion.Functions/DocSystem.Ingestion.Functions.csproj" />
   </Folder>
   <Folder Name="/Aspire/">
-    <Project Path="DocSystem.AppHost/DocSystem.AppHost.csproj" />
+    <Project Path="Aspire/DocSystem.AppHost/DocSystem.AppHost.csproj" />
   </Folder>
   <Folder Name="/Aspire/Shared/">
-    <Project Path="DocSystem.ServiceDefaults/DocSystem.ServiceDefaults.csproj" />
+    <Project Path="Aspire/Shared/DocSystem.ServiceDefaults/DocSystem.ServiceDefaults.csproj" />
   </Folder>
   <Folder Name="/Core/">
-    <Project Path="DocSystem.Application/DocSystem.Application.csproj" Id="cefc6605-3482-4b96-92d9-05c2142acc9e" />
-    <Project Path="DocSystem.Contracts/DocSystem.Contracts.csproj" />
-    <Project Path="DocSystem.Domain/DocSystem.Domain.csproj" Id="16c6afa9-93ee-4c93-a69d-478034ef5693" />
+    <Project Path="Core/DocSystem.Application/DocSystem.Application.csproj" />
+    <Project Path="Core/DocSystem.Contracts/DocSystem.Contracts.csproj" />
+    <Project Path="Core/DocSystem.Domain/DocSystem.Domain.csproj" />
   </Folder>
   <Folder Name="/Infrastructure/" />
   <Folder Name="/Infrastructure/MCP Servers/">
-    <Project Path="DocSystem.McpServer.KnowledgeBase/DocSystem.McpServer.KnowledgeBase.csproj" />
-    <Project Path="DocSystem.McpServer.LegacyHub/DocSystem.McpServer.LegacyHub.csproj" />
+    <Project Path="Infrastructure/MCP Servers/DocSystem.McpServer.KnowledgeBase/DocSystem.McpServer.KnowledgeBase.csproj" />
+    <Project Path="Infrastructure/MCP Servers/DocSystem.McpServer.LegacyHub/DocSystem.McpServer.LegacyHub.csproj" />
   </Folder>
   <Folder Name="/Infrastructure/Persistance/">
-    <File Path="AppDbContext.cs" />
+    <File Path="Infrastructure/Persistance/AppDbContext.cs" />
   </Folder>
   <Folder Name="/Infrastructure/Persistance/Configuration/">
-    <File Path="DocumentConfiguration.cs" />
+    <File Path="Infrastructure/Persistance/Configuration/DocumentConfiguration.cs" />
   </Folder>
   <Folder Name="/Infrastructure/Persistance/Converters/">
-    <File Path="StronglyTypedIdConverters.cs" />
+    <File Path="Infrastructure/Persistance/StronglyTypedidConverters/StronglyTypedIdConverters.cs" />
   </Folder>
   <Folder Name="/Solution Items/" />
   <Folder Name="/Tests/">
-    <Project Path="DocSystem.Tests/DocSystem.Tests.csproj" />
+    <Project Path="Tests/DocSystem.Tests/DocSystem.Tests.csproj" />
   </Folder>
   <Folder Name="/Web/">
-    <Project Path="DocSystem.Web/DocSystem.Web.csproj" />
+    <Project Path="Web/DocSystem.Web/DocSystem.Web.csproj" />
   </Folder>
 </Solution>

@@ -7,9 +7,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\DocSystem.McpServer.KnowledgeBase\DocSystem.McpServer.KnowledgeBase.csproj" />
-    <ProjectReference Include="..\DocSystem.McpServer.LegacyHub\DocSystem.McpServer.LegacyHub.csproj" />
-    <ProjectReference Include="..\DocSystem.ServiceDefaults\DocSystem.ServiceDefaults.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\MCP Servers\DocSystem.McpServer.KnowledgeBase\DocSystem.McpServer.KnowledgeBase.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\MCP Servers\DocSystem.McpServer.LegacyHub\DocSystem.McpServer.LegacyHub.csproj" />
   </ItemGroup>
 
   <ItemGroup>
